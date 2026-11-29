@@ -4,13 +4,14 @@ import Problem from '../componenet/Problem'
 import Features from '../componenet/Features'
 import Security from '../componenet/Security'
 import Stack from '../componenet/Stack'
+import PerformanceReport from '../componenet/PerformanceReport'
 import { Link } from 'react-router-dom'
 
 const problems = [
   {
     level: 'CRITICAL',
     text: 'Toxic harassment, hate speech, threats, and bullying without automated moderation',
-    mitigation: 'NVIDIA NIM Meta Llama 3.1 8B Instruct screens every confession & feedback synchronously; rejects unsafe submissions with 422 Unprocessable Entity.'
+    mitigation: 'Multi-layer ContentSafetyFilter + Groq LPU AI (qwen/qwen3.8-27b & openai/gpt-oss-120b fallback) screens submissions synchronously; flags abuse with 422 Unprocessable Entity and redirects to /rules.'
   },
   {
     level: 'HIGH',
@@ -38,11 +39,11 @@ const features = [
     highlight: 'Zero Identity Leakage'
   },
   {
-    title: 'AI Content Moderation',
-    details: 'Every submission is screened in real time by Meta Llama 3.1 8B Instruct via NVIDIA NIM. Unsafe content is blocked immediately.',
+    title: 'Groq AI Moderation & Safe Polish',
+    details: 'Every submission is screened via ContentSafetyFilter + Groq LPU (qwen/qwen3.8-27b ~8ms). AI Polish transforms heated drafts into safe, non-insulting suggestions.',
     badge: 'SAFETY ENGINE',
-    tag: 'NVIDIA NIM',
-    highlight: '422 Unprocessable Entity'
+    tag: 'GROQ LPU',
+    highlight: '422 + /rules Redirect'
   },
   {
     title: 'Stateless JWT & Refresh Rotation',
@@ -215,6 +216,11 @@ function Landing() {
         SectionHeading={SectionHeading}
       />
 
+      {/* Performance Report */}
+      <PerformanceReport
+        SectionHeading={SectionHeading}
+      />
+
       {/* Interactive Swagger / API Docs Banner */}
       <section className="relative overflow-hidden card p-6 sm:p-10 border-indigo-500/30 bg-gradient-to-r from-indigo-950/30 via-gray-900/60 to-gray-900/40">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.20),_transparent_55%)]" />
@@ -257,7 +263,7 @@ function Landing() {
               Privacy, Moderation &amp; Encryption FAQ
             </h3>
             <p className="text-slate-300 leading-relaxed text-sm">
-              Deep dive into why AES-GCM deterministic IVs were selected, how the NVIDIA NIM moderation filter operates,
+              Deep dive into why AES-GCM deterministic IVs were selected, how the Groq LPU moderation &amp; ContentSafetyFilter pipeline operates,
               and why MongoDB TTL indexes enforce privacy by default.
             </p>
           </div>

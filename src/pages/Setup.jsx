@@ -10,7 +10,7 @@ const setupSteps = [
       'Apache Maven 3.8+ for build management',
       'Docker Desktop & Docker Compose (v2+)',
       'Git command-line client',
-      'NVIDIA Developer account (for free NIM API credits at build.nvidia.com)'
+      'Groq Cloud account (for free Groq LPU API key at console.groq.com/keys)'
     ]
   },
   {
@@ -35,9 +35,19 @@ openssl rand -base64 32
 openssl rand -base64 48`,
     envTable: [
       {
-        name: 'NVDIA_API_KEY',
-        desc: 'NVIDIA NIM API key (starts with nvapi-...) from build.nvidia.com',
-        example: 'nvapi-xxxxxxxxxxxxxxxxxxxx'
+        name: 'GROQ_APIKEY',
+        desc: 'Groq LPU API key (starts with gsk_...) from console.groq.com/keys',
+        example: 'gsk_xxxxxxxxxxxxxxxxxxxx'
+      },
+      {
+        name: 'GROQ_MODEL',
+        desc: 'Primary Groq LLM for AI Polish & VibeBot (default: openai/gpt-oss-120b)',
+        example: 'openai/gpt-oss-120b'
+      },
+      {
+        name: 'GROQ_SAFEGUARD_MODEL',
+        desc: 'Fast safety moderation model (default: qwen/qwen3.8-27b)',
+        example: 'qwen/qwen3.8-27b'
       },
       {
         name: 'ENCRYPTION_KEY',

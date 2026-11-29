@@ -74,13 +74,18 @@ const faqs = [
   },
   {
     category: 'AI Moderation',
-    q: 'Why did you choose an LLM for content moderation across Confessions, Polls, and Q&A?',
-    a: 'VibeWall uses an LLM inference pipeline (Meta Llama 3.1 / Qwen 2.5 via high-throughput inference APIs) to evaluate confessions, replies, poll questions, and Q&A submissions. Synchronous zero-shot and few-shot safety prompts classify input with strict binary outputs. Toxic posts, harassment, hate speech, and self-harm content are blocked before reaching the database, returning a 422 Unprocessable Entity error.'
+    q: 'Why did you choose Groq LPU inference and ContentSafetyFilter for moderation, AI Polish, and Vibe Check?',
+    a: 'VibeWall pairs zero-latency regex/leet-speak screening (ContentSafetyFilter) with Groq LPU inference (qwen/qwen3.8-27b ~8ms primary safeguard with automatic fallback to openai/gpt-oss-120b and openai/gpt-oss-20b). Toxic posts are blocked with 422 Unprocessable Entity and redirected to /rules, while AI Polish transforms aggressive drafts into safe non-insulting alternatives and Vibe Check previews emotional tone.'
   },
   {
     category: 'AI Moderation',
-    q: 'What happens if the AI moderation service is down or unreachable?',
-    a: 'The system embraces fail-safe security. If the moderation inference API fails to respond or returns an error, the backend throws an AiUnavailableException, returning HTTP 500. Unscreened or unverified content is never saved to the database in an unmoderated state.'
+    q: 'What happens if an upstream AI model hits rate limits or experiences temporary downtime?',
+    a: 'Multi-model fallback automatically retries across qwen/qwen3.8-27b, openai/gpt-oss-120b, and openai/gpt-oss-20b. If all remote models are throttled, ContentSafetyFilter acts as a resilient local shield so abusive/hateful drafts stay blocked while legitimate valid posts continue smoothly without freezing the platform.'
+  },
+  {
+    category: 'Performance & Load Testing',
+    q: 'What were the results of the VibeWall backend k6 baseline load test?',
+    a: 'Under a gradual ramp to 50 concurrent virtual users targeting public endpoints (/feed, /polls, /qa), the backend completed 4,647 requests with 0 HTTP failures (0% failure rate), sustained 25.55 requests/sec, averaged 571.74 ms latency (P50: 520.45 ms, P90: 641.18 ms, P95: 756.17 ms — well below the 3,000 ms SLA), and transferred 8.5 MB received / 316 KB sent. A single 6.51 s maximum latency outlier is scheduled for per-endpoint profiling.'
   },
   {
     category: 'Cryptography',
@@ -135,7 +140,7 @@ const faqs = [
   {
     category: 'Admin & Diagnostics',
     q: 'How does the system detect and display AI outages, latency degradation, and fallback states?',
-    a: 'The HuggingFaceAiServiceImpl monitors live health telemetry across every inference call. It records operational status (HEALTHY, DEGRADED, OFFLINE, UNCONFIGURED), tracks round-trip ping latency in milliseconds, logs provider errors, and flags whether heuristic fallback moderation is active. Administrators can view a live AI Health status banner on the overview page, inspect full diagnostics in the dedicated AI panel, and run on-demand 5-token ping tests via POST /api/v3/admin/ai-test.'
+    a: 'The GroqAiServiceImpl monitors live health telemetry across every inference call. It records operational status (HEALTHY, DEGRADED, OFFLINE, UNCONFIGURED), tracks round-trip ping latency in milliseconds, logs provider errors, and flags whether heuristic fallback moderation is active. Administrators can view a live AI Health status banner on the overview page, inspect full diagnostics in the dedicated AI panel, and run on-demand 5-token ping tests via POST /api/v3/admin/ai-test.'
   },
   {
     category: 'Deployment',
@@ -156,6 +161,7 @@ function Documents() {
 
   const categories = [
     'All',
+    'Performance & Load Testing',
     'Reputation & Moderation',
     'User Profile',
     'Threaded Responses',

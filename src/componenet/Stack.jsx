@@ -39,8 +39,8 @@ const techLayers = [
   },
   {
     layer: 'AI Integration',
-    tech: 'NVIDIA NIM — Meta Llama 3.1 8B Instruct',
-    description: 'Zero-shot content safety classifier screening posts before persistence; rejects toxic submissions with 422.',
+    tech: 'Groq LPU — Qwen 3.8 27B & GPT-OSS 120B',
+    description: 'Ultra-fast (~8ms) safeguard classification with multi-model fallback, ContentSafetyFilter guard, AI Polish safe-reframing, and Vibe Check.',
     badge: 'Content Moderation'
   },
   {
